@@ -190,7 +190,8 @@ set(CLANG_FLAGS_ENABLE_RVVM1NOFMA "-march=rv64gcv_zba_zbb_zbs")
 set(CLANG_FLAGS_ENABLE_RVVM2 "-march=rv64gcv_zba_zbb_zbs")
 set(CLANG_FLAGS_ENABLE_RVVM2NOFMA "-march=rv64gcv_zba_zbb_zbs")
 # LoongArch vector extensions.
-set(CLANG_FLAGS_ENABLE_LSX "-mlsx")
+# Keep the LSX object safe even when the caller uses -march=la664.
+set(CLANG_FLAGS_ENABLE_LSX "-mlsx;-mno-lasx")
 set(CLANG_FLAGS_ENABLE_LASX "-mlasx")
 
 set(FLAGS_OTHERS "")
